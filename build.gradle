@@ -1,0 +1,59 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.0'
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'org.spt.mcp'
+version = '1.0.3'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot (no web, no JPA)
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // MCP SDK
+    implementation platform('io.modelcontextprotocol.sdk:mcp-bom:0.17.0')
+    implementation 'io.modelcontextprotocol.sdk:mcp'
+
+    // Jackson (required by MCP SDK)
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.3'
+
+    // JSON processing
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Apache Lucene (fuzzy search)
+    implementation 'org.apache.lucene:lucene-core:9.10.0'
+    implementation 'org.apache.lucene:lucene-queryparser:9.10.0'
+    implementation 'org.apache.lucene:lucene-analysis-common:9.10.0'
+    implementation 'org.apache.lucene:lucene-highlighter:9.10.0'
+
+    // Apache PDFBox (PDF text extraction)
+    implementation 'org.apache.pdfbox:pdfbox:3.0.1'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    jvmArgs '-Dnet.bytebuddy.experimental=true'
+}
+
+jar {
+    enabled = false
+}
+
+bootJar {
+    archiveBaseName.set('support-mcp')
+    archiveVersion.set('')
+}

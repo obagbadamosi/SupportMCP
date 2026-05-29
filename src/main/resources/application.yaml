@@ -1,0 +1,57 @@
+# Support MCP Server Configuration
+logging:
+  config: classpath:logback-mcp.xml
+
+spring:
+  profiles:
+    active: local
+
+app:
+  server:
+    name: "support-mcp"
+    version: "1.0.0"
+
+  # Data paths - Define in application-local.yaml or via environment variables
+  paths:
+    lucene-index: ""
+
+  # File extensions to index
+  indexing:
+    guide-extensions:
+      - ".md"
+      - ".mdoc"
+      - ".html"
+      - ".pdf"
+    source-extensions:
+      - ".java"
+      - ".kt"
+      - ".swift"
+      - ".m"
+      - ".h"
+      - ".ts"
+      - ".js"
+      - ".cs"
+      - ".py"
+      - ".xml"
+      - ".json"
+    known-issue-extensions:
+      - ".md"
+      - ".txt"
+    sample-extensions:
+      - ".java"
+      - ".kt"
+      - ".swift"
+      - ".m"
+      - ".h"
+      - ".ts"
+      - ".js"
+      - ".cs"
+      - ".py"
+      - ".xml"
+      - ".json"
+
+  # PII Redaction patterns (regex)
+  pii-patterns:
+    credit-card:
+      pattern: "\\b(?:\\d{4}[-.\\s]?){3}\\d{4}\\b"
+      replacement: "[CC REDACTED]"

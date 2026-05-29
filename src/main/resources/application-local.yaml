@@ -1,0 +1,68 @@
+# Local Configuration - DO NOT COMMIT THIS FILE
+
+app:
+  # Global paths
+  paths:
+    lucene-index: ""
+
+  # Per-product configuration with paths and tags
+  products: # Multiple products can be added
+    - name: "product_name"
+      tags:   # 1 product can have multiple tags
+        - "tag2"
+        - "tag3"
+      paths:
+        guides: ""
+        extra-guides:
+          - ""
+        source: ""
+        samples: ""
+        known-issues: ""
+
+    - name: "product_name2"
+      tags:
+        - "tag1"
+        - "tag2"
+      paths:
+        guides: "local_path_to_files"
+        extra-guides:
+          - "{local_path_to_files}"
+        source: "{local_path_to_files}"
+        samples: "{local_path_to_files}"
+        known-issues: "{local_path_to_files}"
+
+    
+  # MCP Resources
+  resources:
+    claude-md: "/project_location/CLAUDE.md"
+
+  # Jira credentials
+  jira:
+    enabled: true
+    base-url: ""
+    email: ""
+    api-token: ""
+
+  # Zendesk credentials
+  zendesk:
+    enabled: true
+    subdomain: ""
+    email: ""
+    api-token: ""
+    auth-mode: "oauth"   # "api-token" or "oauth" to force auth mode;
+    oauth:
+       client-id: ""
+       client-secret: ""
+       redirect-port: 8082    # must match the redirect URI registered in Zendesk
+       scope: "read"              # read | write | read write
+    custom-fields:
+      - id: 12345678
+        name: "custom_field_name1"
+      - id: 87654321
+        name: "custom_field_name2"
+    attachment-dir: "${HOME}/.support-mcp/zendesk-attachments"
+    attachment-extensions: "pdf,txt,log,xml,json,png,jpg,jpeg,mp4,mov,docx,pptx,xlsx,logcat,ps1,eml,config"
+    attachment-max-size-bytes: 36700160   # 35 MB
+    attachment-allowed-hosts:  #needed for inline images
+      - ""
+      - ""
